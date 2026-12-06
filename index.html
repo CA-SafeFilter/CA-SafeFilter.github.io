@@ -1,286 +1,381 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="description" content="Context-Aware Robust Safety Filtering for Quadruped Navigation under Execution Uncertainty">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Context-Aware Robust Safety Filtering for Quadruped Navigation under Execution Uncertainty</title>
+  <meta name="description" content="A safety filter for quadruped navigation whose margin reads the terrain: an online anisotropic uncertainty set, a closed-form robust barrier constraint and a small QP shield. IEEE CDC 2026.">
+  <meta name="theme-color" content="#0b1220">
 
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
-        rel="stylesheet">
-  <link rel="stylesheet" href="./static/css/bulma.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
-  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="./static/css/index.css">
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script defer src="./static/js/fontawesome.all.min.js"></script>
-  <script src="./static/js/bulma-carousel.min.js"></script>
-  <script src="./static/js/bulma-slider.min.js"></script>
-  <script src="./static/js/index.js"></script>
-  <meta property="og:site_name" content="Context-Aware Robust Safety Filtering for Quadruped Navigation under Execution Uncertainty" />
-  <meta property="og:title" content="Context-Aware Robust Safety Filtering for Quadruped Navigation under Execution Uncertainty" />
-  <meta property="og:image:width" content="1280" />
-  <meta property="og:image:height" content="720" />
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ca-safefilter.github.io/">
+  <meta property="og:site_name" content="CA-SafeFilter">
+  <meta property="og:title" content="Context-Aware Robust Safety Filtering for Quadruped Navigation under Execution Uncertainty">
+  <meta property="og:description" content="A safety filter whose margin reads the terrain: anisotropic, online, with closed-form guarantees. IEEE CDC 2026.">
+  <meta property="og:image" content="https://ca-safefilter.github.io/static/img/social-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Context-Aware Robust Safety Filtering for Quadruped Navigation under Execution Uncertainty">
+  <meta name="twitter:image" content="https://ca-safefilter.github.io/static/img/social-card.jpg">
 
-  <meta property="article:publisher" content="" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Context-Aware Robust Safety Filtering for Quadruped Navigation under Execution Uncertainty" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Cellipse cx='32' cy='32' rx='21' ry='11' transform='rotate(-24 32 32)' fill='none' stroke='%2334d399' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%2334d399'/%3E%3C/svg%3E">
+  <link rel="preload" href="./static/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./static/fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./static/css/site.css">
+  <script defer src="./static/js/site.js"></script>
 </head>
 
-
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" aria-label="CA-SafeFilter, back to top">
+      <svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><ellipse cx="32" cy="32" rx="24" ry="12" transform="rotate(-24 32 32)" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="4.5" fill="currentColor"/></svg>
+      <span>CA-SafeFilter</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#video">Video</a>
+      <a href="#abstract">Abstract</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#videos">Experiments</a>
+      <a href="#cite">BibTeX</a>
+    </nav>
+  </div>
+</header>
 
-  <section class="hero">
-    <div class="hero-body">
-      <div class="container">
-        <div class="columns is-centered">
-          <div class="column has-text-centered">
-            <h1 class="title is-1 publication-title"> Context-Aware Robust Safety Filtering for Quadruped Navigation <br> under Execution Uncertainty </h1>
-            <div class="is-size-4 publication-authors">
-              <span class="author-block">
-                Haozhe Xu*&nbsp;&nbsp;
-                Cheng Cheng*&nbsp;&nbsp;
-                Xiuxian Li&nbsp;&nbsp;
-                Bin He&nbsp;&nbsp;
-                <br>*equal contributions
-                <br>Corresponding Author: <a href="https://scholar.google.com/citations?user=dQSGQSAAAAAJ&hl=zh-CN&oi=ao" target="_blank">Xiuxian Li</a> (xli@tongji.edu.cn)
-              </span>
-            </div>
-   
-            </span></span>
-            <div class="column">
-                <image src="./static/images/logo1.png" style="width: 20%;"></image>
-                <image src="./static/images/logo2.png" style="width: 40%;"></image>
-            </div>
-            <!-- <div class="is-size-4 publication-authors">
-              <b style="color:rgb(255, 100, 100);">Best Systems Paper Award Finalist (top 3)</b>
-            </div> -->
-            <div class="column has-text-centered">
-              <div class="publication-links">
-                <!-- PDF Link. -->
-                <!-- <span class="link-block">
-                  <a href="./resources/Robot_Parkour_Learning.pdf"
-                     class="external-link button is-normal is-rounded is-dark" target="_blank">
-                    <span class="icon">
-                        <i class="fas fa-file-pdf"></i>
-                    </span>
-                    <span>Paper</span>
-                  </a>
-                </span> -->
-                <!-- arXiv Link. -->
-                
-                <!-- 
-                <span class="link-block">
-                  <a href="http://arxiv.org/abs/2509.21571"
-                     class="external-link button is-normal is-rounded is-dark" target="_blank">
-                    <span class="icon">
-                        <i class="ai ai-arxiv"></i>
-                    </span>
-                    <span>Paper</span>
-                  </a>
-                </span>
-                -->
-                <!-- 
-                <span class="link-block">
-                  <a href="https://x.com/_wenlixiao/status/1801305252760850903"
-                     class="external-link button is-normal is-rounded is-dark" target="_blank">
-                    <span class="icon">
-                        <i class="fab fa-twitter"></i>
-                    </span>
-                    <span>Summary</span>
-                  </a>
-                </span>-->
-                <!-- <span class="link-block">
-                  <a href="https://youtu.be/L18X-QbXqPI"
-                     class="external-link button is-normal is-rounded is-dark" target="_blank">
-                    <span class="icon">
-                        <i class="fab fa-youtube"></i>
-                    </span>
-                    <span>Video (Teaser)</span>
-                  </a>
-                </span> -->
-                <!--
-                <span class="link-block">
-                  <a href="https://www.youtube.com/watch?v=_S6DNhPDuTw&t=1s&ab_channel=LeCARLabatCMU"
-                     class="external-link button is-normal is-rounded is-dark" target="_blank">
-                    <span class="icon">
-                        <i class="fab fa-youtube"></i>
-                    </span>
-                    <span>Introduction</span>
-                  </a>
-                </span> -->
-                <!-- Code Link. -->
-                 <!-- 
-                <span class="link-block">
-                  <a href="https://github.com/Asukajr/Autonomous-UAV-Quadruped-Docking"
-                     class="external-link button is-normal is-rounded is-dark" target="_blank">
-                    <span class="icon">
-                        <i class="fab fa-github"></i>
-                    </span>
-                    <span>Code</span>
-                  </a>
-                </span>
-                -->
-                <!-- Video Link. -->
-              </div>
-            </div>
-          </div>
-        </div>
+<main id="main">
+
+<!-- ============================================================ Title + explainer video -->
+<section class="hero" id="top">
+  <div class="wrap hero-head">
+    <p class="venue"><span class="pill">IEEE CDC 2026</span></p>
+    <h1>Context-Aware Robust Safety Filtering <span>for Quadruped Navigation under Execution Uncertainty</span></h1>
+    <p class="authors">
+      <span>Haozhe Xu<sup>*</sup></span>
+      <span>Cheng Cheng<sup>*</sup></span>
+      <span><a href="https://scholar.google.com/citations?user=dQSGQSAAAAAJ&amp;hl=zh-CN&amp;oi=ao" target="_blank" rel="noopener">Xiuxian Li</a><sup>†</sup></span>
+      <span>Bin He</span>
+    </p>
+    <p class="affil">Tongji University, Shanghai, China</p>
+    <p class="notes"><sup>*</sup> Equal contribution &nbsp;·&nbsp; <sup>†</sup> Corresponding author: Xiuxian Li (xli@tongji.edu.cn)</p>
+  </div>
+
+  <div class="wrap" id="video">
+    <figure class="player">
+      <div class="player-frame">
+        <video id="explainer" controls playsinline preload="metadata" poster="./resources/explainer-poster.jpg" aria-label="Narrated explainer video, 9 minutes 50 seconds, English voice with English subtitles">
+          <source src="./resources/explainer.mp4" type="video/mp4">
+          Your browser does not support the video tag. <a href="./resources/explainer.mp4">Download the video</a>.
+        </video>
+        <button class="play-cover" type="button" aria-label="Play the explainer video">
+          <span class="play-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+          <span class="play-text">Watch the 10-minute explainer</span>
+        </button>
       </div>
-    </div>
-  </section>
-  
-<!--
-<section class="section">
-  <div class="container">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-two-thirds">
-        <h2 class="title is-2">Overview</h2>
-            <div class="column is-full-width is-centered has-text-centered">
-              <video width="800" height="450" controls>
-               <source src="./resources/overview.mp4" type="video/mp4">
-               Your browser does not support the video tag.
-              </video>
-        </div>
-      </div>
+      <figcaption>
+        <strong>Narrated explainer</strong> · 9 min 50 s · English voice and subtitles. A short overview, then nine technical parts.
+      </figcaption>
+    </figure>
+
+    <div class="chapters" role="group" aria-label="Jump to a part of the video">
+      <button type="button" data-t="0"><span>0:00</span>Overview</button>
+      <button type="button" data-t="149.3"><span>2:29</span>1 · Setup</button>
+      <button type="button" data-t="193.6"><span>3:13</span>2 · Uncertainty set</button>
+      <button type="button" data-t="250.7"><span>4:10</span>3 · Tightening and QP</button>
+      <button type="button" data-t="312.7"><span>5:12</span>4 · Guarantees</button>
+      <button type="button" data-t="354.7"><span>5:54</span>5 · Simulation</button>
+      <button type="button" data-t="399.7"><span>6:39</span>6 · Online adaptation</button>
+      <button type="button" data-t="444.2"><span>7:24</span>7 · Hardware</button>
+      <button type="button" data-t="487.2"><span>8:07</span>8 · More videos</button>
+      <button type="button" data-t="524.4"><span>8:44</span>9 · Related work</button>
+      <button type="button" data-t="570.9"><span>9:30</span>Take-home</button>
     </div>
   </div>
 </section>
--->
 
-<!-- Abstract -->
-<section class="section">
-  <div class="container">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-two-thirds">
-        <h2 class="title is-2" id="abstract">Abstract</h2>
-        <p class="content is-size-5" style="text-align: justify;">
-          In hierarchical quadruped navigation, high-level body-twist commands are tracked imperfectly by the low-level locomotion controller, especially on rough or slippery terrain, making nominal-command-level safety certificates unreliable.We propose a context-aware robust safety filter that explicitly accounts for this execution mismatch. A terrain-context descriptor and a tracking-residual descriptor are combined to construct an online anisotropic uncertainty set that bounds the execution mismatch between commanded and realized body twist.Using this set, we derive a robust barrier-tightening condition and formulate a minimally invasive quadratic-program shield.We establish one-step forward safety under calibrated uncertainty bounds, monotone safe-set contraction, and robustness to calibration conservatism. Simulations in Isaac Gym across mixed terrains and hardware experiments on a Unitree A1 show near-zero collision rates with substantially reduced intervention relative to fixed and isotropic baselines, and zero-collision realworld traversal using simulation-calibrated coefficients.
+<!-- ============================================================ Affiliations -->
+<section class="logos" aria-label="Affiliations">
+  <div class="wrap logos-in">
+    <img src="./static/images/logo1.png" alt="Tongji University" width="442" height="147" loading="lazy">
+    <img src="./static/images/logo2.png" alt="Shanghai Research Institute for Intelligent Autonomous Systems" width="738" height="133" loading="lazy">
+  </div>
+</section>
+
+<!-- ============================================================ Abstract -->
+<section class="section" id="abstract">
+  <div class="wrap narrow">
+    <p class="eyebrow">Abstract</p>
+    <h2>A safety filter whose margin reads the terrain</h2>
+    <p class="lead">
+      In hierarchical quadruped navigation, high-level body-twist commands are tracked imperfectly by the low-level locomotion controller, especially on rough or slippery terrain, making nominal-command-level safety certificates unreliable. We propose a context-aware robust safety filter that explicitly accounts for this execution mismatch. A terrain-context descriptor and a tracking-residual descriptor are combined to construct an online anisotropic uncertainty set that bounds the execution mismatch between commanded and realized body twist. Using this set, we derive a robust barrier-tightening condition and formulate a minimally invasive quadratic-program shield. We establish one-step forward safety under calibrated uncertainty bounds, monotone safe-set contraction, and robustness to calibration conservatism. Simulations in Isaac Gym across mixed terrains and hardware experiments on a Unitree A1 show near-zero collision rates with substantially reduced intervention relative to fixed and isotropic baselines, and zero-collision real-world traversal using simulation-calibrated coefficients.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================ Problem -->
+<section class="section alt" id="problem">
+  <div class="wrap split">
+    <div class="split-text">
+      <p class="eyebrow">The problem</p>
+      <h2>What you certify is not what the robot executes</h2>
+      <p>
+        A planner sends a body-twist command and a learned locomotion policy tracks it with the legs.
+        A command-level safety filter certifies the command <em>u</em>, but the robot realizes
+        <em>ũ = u + d</em>, where <em>d</em> is the execution mismatch.
+      </p>
+      <ul class="ticks">
+        <li><strong>Stairs:</strong> the forward speed drops sharply.</li>
+        <li><strong>Slope:</strong> the robot drifts sideways.</li>
+        <li><strong>Slippery floor:</strong> both directions degrade.</li>
+      </ul>
+      <p>
+        The mismatch depends on the terrain and on the direction, so one fixed safety margin is either
+        unsafe on hard terrain or too conservative on easy terrain.
+      </p>
+    </div>
+    <figure class="fig">
+      <img src="./static/img/fig-mismatch.png" width="1493" height="1093" loading="lazy"
+           alt="Commanded and realized body velocity over one simulated episode with flat, stair, slope and slippery segments. Forward velocity drops on stairs, lateral velocity deviates on the slope, and both degrade on the slippery floor.">
+      <figcaption>Commanded (blue) and realized (red) body velocity along one mixed-terrain episode in Isaac Gym. Top: forward velocity. Bottom: lateral velocity.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================================================ Method -->
+<section class="section" id="method">
+  <div class="wrap">
+    <div class="narrow center">
+      <p class="eyebrow">Key idea</p>
+      <h2>Bound the mismatch with a set that is rebuilt at every control step</h2>
+      <p>
+        Two signals shape the set. Together they give an anisotropic ellipsoid whose worst case has a
+        closed form, so the filter stays a small convex quadratic program.
+      </p>
+    </div>
+
+    <div class="cards three">
+      <article class="card">
+        <span class="num">1</span>
+        <h3>Terrain context <small>acts like feedforward</small></h3>
+        <p>Four numbers from the local elevation patch: roughness, forward slope, lateral slope and gradient variance. The map sees the stairs before the robot slips.</p>
+      </article>
+      <article class="card">
+        <span class="num">2</span>
+        <h3>Tracking residual <small>acts like feedback</small></h3>
+        <p>The mean mismatch over the last ten steps, which is one second. It catches slips that the map cannot predict.</p>
+      </article>
+      <article class="card">
+        <span class="num">3</span>
+        <h3>Closed-form tightening <small>inside a small QP</small></h3>
+        <p>One uncertainty scale per direction (forward, lateral, yaw) defines the ellipsoid. Its worst case along the barrier gradient is a square root, giving one tightened linear constraint per obstacle. The 3-variable QP is solved in under 0.5&nbsp;ms.</p>
+      </article>
+    </div>
+
+    <figure class="ellipses" aria-label="Schematic of the uncertainty set on four terrains">
+      <div class="ell">
+        <svg viewBox="0 0 120 120" role="img" aria-label="Flat ground: tiny set"><circle class="iso" cx="60" cy="60" r="44"/><path class="axis" d="M60 12v96M12 60h96"/><ellipse class="set" cx="60" cy="60" rx="7" ry="7"/></svg>
+        <strong>Flat</strong><span>tiny</span>
+      </div>
+      <div class="ell">
+        <svg viewBox="0 0 120 120" role="img" aria-label="Stairs: set is long in the forward direction"><circle class="iso" cx="60" cy="60" r="44"/><path class="axis" d="M60 12v96M12 60h96"/><ellipse class="set" cx="60" cy="60" rx="12" ry="38"/></svg>
+        <strong>Stairs</strong><span>long forward</span>
+      </div>
+      <div class="ell">
+        <svg viewBox="0 0 120 120" role="img" aria-label="Slope: set is long sideways"><circle class="iso" cx="60" cy="60" r="44"/><path class="axis" d="M60 12v96M12 60h96"/><ellipse class="set" cx="60" cy="60" rx="36" ry="16"/></svg>
+        <strong>Slope</strong><span>long sideways</span>
+      </div>
+      <div class="ell">
+        <svg viewBox="0 0 120 120" role="img" aria-label="Slippery ground: set is large in both directions"><circle class="iso" cx="60" cy="60" r="44"/><path class="axis" d="M60 12v96M12 60h96"/><ellipse class="set" cx="60" cy="60" rx="41" ry="38"/></svg>
+        <strong>Slippery</strong><span>large both ways</span>
+      </div>
+      <figcaption>
+        Schematic of the uncertainty set in the mismatch plane (forward is up, lateral is right).
+        <span class="key"><i class="k-set"></i>our set</span>
+        <span class="key"><i class="k-iso"></i>one fixed isotropic margin</span>
+      </figcaption>
+    </figure>
+
+    <div class="narrow center guarantees-head">
+      <h3 class="h3-plain">What we can prove</h3>
+      <p class="muted">All guarantees are conditional on the mismatch staying inside the set, which is backed by offline quantile calibration.</p>
+    </div>
+    <div class="cards four small">
+      <article class="card">
+        <h4>One-step forward safety</h4>
+        <p>If the state is safe and the mismatch lies in the set, every barrier stays non-negative at the next step.</p>
+      </article>
+      <article class="card">
+        <h4>Monotone contraction</h4>
+        <p>When the uncertainty grows, the set of safe commands can only shrink.</p>
+      </article>
+      <article class="card">
+        <h4>No-progress set expansion</h4>
+        <p>The price of robustness is explicit: the set of states without certified progress can only grow.</p>
+      </article>
+      <article class="card">
+        <h4>Robust to conservative calibration</h4>
+        <p>Over-estimating the uncertainty never breaks safety.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ Results -->
+<section class="section alt" id="results">
+  <div class="wrap">
+    <div class="narrow center">
+      <p class="eyebrow">Results</p>
+      <h2>Safe where it is hard, fast where it is easy</h2>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi">
+        <p class="kpi-v">38% <span class="arrow">→</span> 2%</p>
+        <p class="kpi-l">collisions on slopes in simulation, no filter vs. ours</p>
+      </div>
+      <div class="kpi">
+        <p class="kpi-v">≈ 2× fewer</p>
+        <p class="kpi-l">interventions than a fixed margin on flat ground (38.2% → 18.6%)</p>
+      </div>
+      <div class="kpi">
+        <p class="kpi-v">0 / 10</p>
+        <p class="kpi-l">collisions on a real Unitree A1, with coefficients calibrated in simulation only</p>
+      </div>
+      <div class="kpi">
+        <p class="kpi-v">&gt; 99.9%</p>
+        <p class="kpi-l">per-step coverage of the uncertainty set on held-out rollouts</p>
+      </div>
+    </div>
+
+    <div class="split top sim">
+      <div>
+        <h3>Simulation: 100 episodes per terrain in Isaac Gym</h3>
+        <div class="table-scroll">
+          <table class="data">
+            <thead>
+              <tr><th scope="col">Terrain</th><th scope="col">Method</th><th scope="col" class="n">Collision&nbsp;% ↓</th><th scope="col" class="n">Interv.&nbsp;% ↓</th><th scope="col" class="n">Speed&nbsp;m/s ↑</th><th scope="col" class="n">Goal&nbsp;% ↑</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="rowgroup" rowspan="4">Flat</th><td>No filter</td><td class="n">12.0</td><td class="n">–</td><td class="n">0.82</td><td class="n">91.0</td></tr>
+              <tr><td>Fixed margin</td><td class="n">1.0</td><td class="n">38.2</td><td class="n">0.64</td><td class="n">88.0</td></tr>
+              <tr><td>Residual only</td><td class="n">2.0</td><td class="n">29.5</td><td class="n">0.71</td><td class="n">90.0</td></tr>
+              <tr class="ours"><td>Proposed</td><td class="n">0.0</td><td class="n">18.6</td><td class="n">0.78</td><td class="n">93.0</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th scope="rowgroup" rowspan="4">Rough</th><td>No filter</td><td class="n">31.0</td><td class="n">–</td><td class="n">0.73</td><td class="n">72.0</td></tr>
+              <tr><td>Fixed margin</td><td class="n">5.0</td><td class="n">52.1</td><td class="n">0.49</td><td class="n">78.0</td></tr>
+              <tr><td>Residual only</td><td class="n">7.0</td><td class="n">41.8</td><td class="n">0.56</td><td class="n">82.0</td></tr>
+              <tr class="ours"><td>Proposed</td><td class="n">1.0</td><td class="n">33.4</td><td class="n">0.63</td><td class="n">89.0</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th scope="rowgroup" rowspan="4">Slope</th><td>No filter</td><td class="n">38.0</td><td class="n">–</td><td class="n">0.68</td><td class="n">65.0</td></tr>
+              <tr><td>Fixed margin</td><td class="n">6.0</td><td class="n">55.7</td><td class="n">0.44</td><td class="n">74.0</td></tr>
+              <tr><td>Residual only</td><td class="n">9.0</td><td class="n">45.3</td><td class="n">0.51</td><td class="n">79.0</td></tr>
+              <tr class="ours"><td>Proposed</td><td class="n">2.0</td><td class="n">36.1</td><td class="n">0.59</td><td class="n">86.0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">
+          <strong>Ablation on slopes</strong> (collision / intervention): terrain only 4.0% / 39.8%, residual only 9.0% / 45.3%, both 2.0% / 36.1%.
+          No QP infeasibility was observed in the 300 episodes.
+        </p>
+      </div>
+
+      <figure class="fig">
+        <img src="./static/img/fig-adaptation.png" width="1538" height="1318" loading="lazy"
+             alt="Uncertainty scales, tracking residual and tightening term over the same episode. The uncertainty scales jump at each terrain change, the residual follows about half a second later, and the tightening term follows the scales.">
+        <figcaption>
+          <strong>The filter sees terrain coming.</strong> Along the same episode: uncertainty scales σ (top), tracking residual ε (middle) and tightening term ρ (bottom). σ responds within about 0.1&nbsp;s of each terrain change, while ε lags by about 0.5&nbsp;s.
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="split top hw">
+      <figure class="fig photo">
+        <img src="./static/img/hardware-course.jpg" width="1925" height="1083" loading="lazy"
+             alt="Time-lapse of a Unitree A1 quadruped crossing an indoor course with box obstacles, a glass ramp in a narrow corridor and a curb, with arrows marking its path.">
+        <figcaption>Unitree A1 with a Livox Mid-360 LiDAR on an indoor course with obstacles, a slippery glass ramp in a narrow corridor, and a 16&nbsp;cm curb.</figcaption>
+      </figure>
+      <div>
+        <h3>Hardware: 10 trials per method</h3>
+        <div class="table-scroll">
+          <table class="data">
+            <thead><tr><th scope="col">Method</th><th scope="col" class="n">Collisions</th><th scope="col" class="n">Avg. time (s)</th></tr></thead>
+            <tbody>
+              <tr><td>No filter</td><td class="n">4 / 10</td><td class="n">18.2</td></tr>
+              <tr><td>Fixed margin</td><td class="n">1 / 10</td><td class="n">27.5</td></tr>
+              <tr class="ours"><td>Proposed</td><td class="n">0 / 10</td><td class="n">22.1</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">
+          Without a filter, the robot collides mostly on the glass ramp, where lateral slip drives it into the corridor wall.
+          The fixed margin slows the robot on every segment. Ours is about 20% faster than the fixed margin, with coefficients calibrated in simulation and used without real-world rollouts.
         </p>
       </div>
     </div>
   </div>
 </section>
 
+<!-- ============================================================ Experiment videos -->
+<section class="section" id="videos">
+  <div class="wrap">
+    <div class="narrow center">
+      <p class="eyebrow">Experiment videos</p>
+      <h2>Simulation and real-world runs</h2>
+    </div>
 
+    <h3 class="vid-title">One simulated episode, two views</h3>
+    <p class="vid-cap">Starting from the green sphere, the robot traverses two staircase segments, a narrow corridor and a slippery surface before reaching the red sphere.</p>
+    <div class="pair">
+      <div class="clip side"><video controls muted loop playsinline preload="none" data-auto poster="./resources/posters/simside.jpg" src="./resources/simside.mp4" aria-label="Simulated episode, side view"></video></div>
+      <div class="clip sq"><video controls muted loop playsinline preload="none" data-auto poster="./resources/posters/simtop.jpg" src="./resources/simtop.mp4" aria-label="Simulated episode, top view"></video></div>
+    </div>
 
-<h2 class="title is-2" style="text-align: center;">Simulation Validation (Top view and Side view)</h2>
-<section class="section">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-full-width is-centered has-text-centered">
-        <video controls autoplay loop muted playsinline src="./resources/simtop.mp4" poster="./resources/loading-icon.gif" style="border: 1px solid #bbb; border-radius: 10px; margin: 1.0%;"></video>
-      </div>
-    <!--<div class="columns is-centered">-->
-      <div class="column is-full-width is-centered has-text-centered">
-        <video controls autoplay loop muted playsinline src="./resources/simside.mp4" poster="./resources/loading-icon.gif" style="border: 1px solid #bbb; border-radius: 10px; margin: 1.0%;"></video>
-      </div>
+    <h3 class="vid-title">Randomized terrains and navigation targets</h3>
+    <p class="vid-cap">Procedurally generated staircases, ramps, curbs and friction patches, with dense obstacles and random start and goal.</p>
+    <div class="quad">
+      <div class="clip sq"><video controls muted loop playsinline preload="none" data-auto poster="./resources/posters/sim01.jpg" src="./resources/sim01.mp4" aria-label="Randomized terrain, episode 1"></video></div>
+      <div class="clip sq"><video controls muted loop playsinline preload="none" data-auto poster="./resources/posters/sim02.jpg" src="./resources/sim02.mp4" aria-label="Randomized terrain, episode 2"></video></div>
+      <div class="clip sq"><video controls muted loop playsinline preload="none" data-auto poster="./resources/posters/sim03.jpg" src="./resources/sim03.mp4" aria-label="Randomized terrain, episode 3"></video></div>
+      <div class="clip sq"><video controls muted loop playsinline preload="none" data-auto poster="./resources/posters/sim04.jpg" src="./resources/sim04.mp4" aria-label="Randomized terrain, episode 4"></video></div>
+    </div>
+
+    <h3 class="vid-title">Real-world validation on a Unitree A1</h3>
+    <p class="vid-cap">Collision-free traversal with the proposed filter, using simulation-calibrated coefficients.</p>
+    <div class="clip wide"><video controls muted loop playsinline preload="none" data-auto poster="./resources/posters/realworld.jpg" src="./resources/realworld.mp4" aria-label="Real-world run on a Unitree A1"></video></div>
+  </div>
+</section>
+
+<!-- ============================================================ Citation -->
+<section class="section alt" id="cite">
+  <div class="wrap narrow">
+    <p class="eyebrow">Citation</p>
+    <h2>BibTeX</h2>
+    <div class="bib">
+      <button class="copy" type="button" data-copy="#bibtex">Copy</button>
+<pre id="bibtex"><code>@inproceedings{xu2026contextaware,
+  title     = {Context-Aware Robust Safety Filtering for Quadruped Navigation under Execution Uncertainty},
+  author    = {Xu, Haozhe and Cheng, Cheng and Li, Xiuxian and He, Bin},
+  booktitle = {IEEE Conference on Decision and Control (CDC)},
+  year      = {2026}
+}</code></pre>
     </div>
   </div>
 </section>
 
+</main>
 
-<h2 class="title is-2" style="text-align: center;">Randomized Terrain and Navigation Target Generation in Simulation</h2>
-<section class="section">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-full-width is-centered has-text-centered">
-        <video controls autoplay loop muted playsinline src="./resources/sim01.mp4" poster="./resources/loading-icon.gif" style="border: 1px solid #bbb; border-radius: 10px; margin: 1.0%;"></video>
-      </div>
-      <div class="column is-full-width is-centered has-text-centered">
-        <video controls autoplay loop muted playsinline src="./resources/sim02.mp4" poster="./resources/loading-icon.gif" style="border: 1px solid #bbb; border-radius: 10px; margin: 1.0%;"></video>
-      </div>
-    </div>
-    <div class="columns is-centered">
-      <div class="column is-full-width is-centered has-text-centered">
-        <video controls autoplay loop muted playsinline src="./resources/sim03.mp4" poster="./resources/loading-icon.gif" style="border: 1px solid #bbb; border-radius: 10px; margin: 1.0%;"></video>
-      </div>
-      <div class="column is-full-width is-centered has-text-centered">
-        <video controls autoplay loop muted playsinline src="./resources/sim04.mp4" poster="./resources/loading-icon.gif" style="border: 1px solid #bbb; border-radius: 10px; margin: 1.0%;"></video>
-      </div>
-    </div>
+<footer class="footer">
+  <div class="wrap footer-in">
+    <p><strong>Context-Aware Robust Safety Filtering for Quadruped Navigation under Execution Uncertainty</strong></p>
+    <p>Haozhe Xu, Cheng Cheng, Xiuxian Li, Bin He · Tongji University, Shanghai, China</p>
+    <p>Contact: <a href="mailto:xli@tongji.edu.cn">xli@tongji.edu.cn</a> &nbsp;·&nbsp; <a href="#top">Back to top</a></p>
   </div>
-</section>
-
-
-<h2 class="title is-2" style="text-align: center;">Real-World Validation</h2>
-<section class="section">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-full-width is-centered has-text-centered">
-        <video controls autoplay loop muted playsinline src="./resources/realworld.mp4" poster="./resources/loading-icon.gif" style="border: 1px solid #bbb; border-radius: 10px; margin: 1.0%;"></video>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!--
-<h2 class="title is-2" style="text-align: center;">UAV-Quadruped Docking in Gazebo</h2>
-<section class="section">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-full-width is-centered has-text-centered">
-        <video controls autoplay loop muted playsinline src="./resources/stair_docking_sim.mp4" poster="./resources/loading-icon.gif" style="border: 1px solid #bbb; border-radius: 10px; margin: 1.0%;"></video>
-      </div>
-      <div class="column is-full-width is-centered has-text-centered">
-        <video controls autoplay loop muted playsinline src="./resources/slope_docking_sim.mp4" poster="./resources/loading-icon.gif" style="border: 1px solid #bbb; border-radius: 10px; margin: 1.0%;"></video>
-      </div>
-    </div>
-  </div>
-</section>
-
-<h2 class="title is-2" style="text-align: center;">Ablation Study in Simulation</h2>
-<section class="section">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-full-width is-centered has-text-centered">
-        <video controls autoplay loop muted playsinline src="./resources/stair_sim_ablation.mp4" poster="./resources/loading-icon.gif" style="border: 1px solid #bbb; border-radius: 10px; margin: 1.0%;"></video>
-      </div>
-    </div>
-    <div class="columns is-centered">
-      <div class="column is-full-width is-centered has-text-centered">
-        <video controls autoplay loop muted playsinline src="./resources/slope_sim_ablation.mp4" poster="./resources/loading-icon.gif" style="border: 1px solid #bbb; border-radius: 10px; margin: 1.0%;"></video>
-      </div>
-    </div>
-  </div>
-</section>
-
-<h2 class="title is-2" style="text-align: center;">Real-World Experiments</h2>
-<section class="section">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-full-width is-centered has-text-centered">
-        <video controls autoplay loop muted playsinline src="./resources/slope_real.mp4" poster="./resources/loading-icon.gif" style="border: 1px solid #bbb; border-radius: 10px; margin: 1.0%;"></video>
-      </div>
-    </div>
-    <div class="columns is-centered">-
-      <div class="column is-full-width is-centered has-text-centered">
-        <video controls autoplay loop muted playsinline src="./resources/roughslope_real.mp4" poster="./resources/loading-icon.gif" style="border: 1px solid #bbb; border-radius: 10px; margin: 1.0%;"></video>
-      </div>
-    </div>
-    <div class="columns is-centered">-
-      <div class="column is-full-width is-centered has-text-centered">
-        <video controls autoplay loop muted playsinline src="./resources/stair_real.mp4" poster="./resources/loading-icon.gif" style="border: 1px solid #bbb; border-radius: 10px; margin: 1.0%;"></video>
-      </div>
-    </div>
-  </div>
-</section>
-
-<h2 class="title is-2" style="text-align: center;">Ablation Study in Real-World</h2>
-<section class="section">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-full-width is-centered has-text-centered">
-        <video controls autoplay loop muted playsinline src="./resources/real_ablation.mp4" poster="./resources/loading-icon.gif" style="border: 1px solid #bbb; border-radius: 10px; margin: 1.0%;"></video>
-      </div>
-    </div>
-  </div>
-</section>
--->
-
+</footer>
 
 </body>
 </html>
